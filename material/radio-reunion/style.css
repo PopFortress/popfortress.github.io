@@ -679,7 +679,7 @@ mdui-dialog::part(panel) {
 }
 
 .settings__frame>* {
-    padding: 2em;
+    padding: 1.5em;
     max-width: 490px;
     width: 100%;
 }
@@ -820,4 +820,26 @@ small {
 .my_music__listitem_img {
     width: 50px;
     height: 50px;
+}
+
+.sett__app_frame > div {
+    margin: 8px 0;
+}
+
+.api_source_select span {
+    font-size: .75rem;
+    opacity: .9;
+}
+
+.new_my_songlist_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0.9em 1em;
+    padding: 0.9em 0;
+}
+
+.new_my_list__done_btn {
+    margin-top: 0.8em;
 }

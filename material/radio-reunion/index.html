@@ -32,8 +32,25 @@
         <fs-mdui-menu-drawer data-title="添加到歌单" data-icon="playlist_add--outlined">
             <mdui-card class="fs-mdui-menu-drawer-container">
                 <fs-mdui-menu-drawer-header></fs-mdui-menu-drawer-header>
-                <fs-mdui-menu-drawer-body class="my_music__menu_drawer_container">
+                <fs-mdui-menu-drawer-body class="add_to_my_songlist__menu_drawer_container">
+                    <mdui-card class="new_my_songlist_btn" variant="filled" clickable>
+                        <mdui-icon name='add'></mdui-icon>
+                        <div>新建歌单</div>
+                    </mdui-card>
                     <mdui-list class="add_to_songlists_list"></mdui-list>
+                </fs-mdui-menu-drawer-body>
+            </mdui-card>
+        </fs-mdui-menu-drawer>
+    </dialog>
+
+    <dialog class="fs-mdui-menu-drawer-dialog" id="menu-drawer__new_my_songlist">
+        <fs-mdui-menu-drawer data-title="新建歌单" data-icon="add">
+            <mdui-card class="fs-mdui-menu-drawer-container">
+                <fs-mdui-menu-drawer-header></fs-mdui-menu-drawer-header>
+                <fs-mdui-menu-drawer-body style="padding: 1em;">
+                    <mdui-text-field variant="outlined" placeholder="歌单名称 …" class="new_my_list__name_input"></mdui-text-field>
+                    <mdui-checkbox class="new_my_list__is_privacy_check">设置为隐私歌单</mdui-checkbox>
+                    <mdui-button full-width icon="done" class="new_my_list__done_btn">完成</mdui-button>
                 </fs-mdui-menu-drawer-body>
             </mdui-card>
         </fs-mdui-menu-drawer>
@@ -49,7 +66,7 @@
                         <mdui-menu-item class="header__load_playlist_btn" icon="folder_open--outlined">加载播放列表</mdui-menu-item>
                         <mdui-menu-item class="header__settings_btn" icon="settings">设置</mdui-menu-item>
                         <mdui-menu-item class="header__playqueue_drawer_btn" icon="playlist_play">打开播放队列</mdui-menu-item>
-                        <mdui-menu-item disabled class="header__version__info">版本：4.31.0</mdui-menu-item>
+                        <mdui-menu-item disabled class="header__version__info">版本: 4.40.0</mdui-menu-item>
                     </mdui-menu>
                 </mdui-dropdown>
             </div>
@@ -366,6 +383,17 @@
         <main>
             <div class="settings__frame">
                 <div class="sett__app_frame">
+                    <div>
+                        <small style="display: block; margin-bottom: 10px;">API 源</small>
+                        <mdui-segmented-button-group full-width selects="single" class="api_source_select" value="one">
+                            <mdui-segmented-button value="one">#1
+                                <span slot="end-icon">版本 v4.40.0</span>
+                            </mdui-segmented-button>
+                            <mdui-segmented-button value="nine">#9
+                                <span slot="end-icon">版本 v4.31.0</span>
+                            </mdui-segmented-button>
+                        </mdui-segmented-button-group>
+                    </div>
                     <div>
                         <mdui-slider class="sett__player_volume" value="100"></mdui-slider>
                         <div class="sett__volume_label sett__option_label">音量 100</div>

@@ -12,6 +12,7 @@ const settEles = {
     noSleepCheck: $('.sett__no_sleep_check'),
     titleLyricsCheck: $('.sett__show_title_lyrics'),
     showPlayerFrameSwitch: $('.sett__switch_player_frame'),
+    apiSourceSelect: $('.api_source_select'),
 };
 
 settEles.playerVolume.slider.onchange = () => {
@@ -71,3 +72,19 @@ settEles.showPlayerFrameSwitch.onchange = () => {
 if (appSettings.showPlayerFrame) {
     settEles.showPlayerFrameSwitch.checked = true;
 };
+
+settEles.apiSourceSelect.onchange = (e) => {
+    if (e.target.value) {
+        switch (e.target.value) {
+            case 'one':
+                apiServer = 'https://seep.eu.org/https://ncm-api-enhanced.vercel.app';
+                break;
+            case 'nine':
+                apiServer = 'https://seep.eu.org/https://ncm-api-enhanced-nine.vercel.app';
+            default:
+                break;
+        }
+    } else {
+        e.target.value = 'one';
+    }
+}

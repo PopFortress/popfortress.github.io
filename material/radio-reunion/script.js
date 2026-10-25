@@ -28,7 +28,7 @@ const headerPlayqueueDrawerBtn = $('.header__playqueue_drawer_btn');
 // essential definitions
 const APP_TITLE = 'Radio Reunion';
 const xhr = new XMLHttpRequest();
-let apiServer = 'https://seep.eu.org/https://ncm-api-enhanced-nine.vercel.app';
+let apiServer = 'https://seep.eu.org/https://ncm-api-enhanced.vercel.app';
 const apiServerAlternate = 'https://apis.netstart.cn/music';
 const mediaServer = 'https://music.163.com/song/media/outer/url';
 let appSettings;
@@ -143,6 +143,16 @@ class Player {
                         src: song.cover,
                     },
                 ]
+            });
+            navigator.mediaSession.setActionHandler("nexttrack", () => {
+                if (this.currentIndex < playlist.getRealLength() - 1) {
+                    this.playSong(this.currentIndex + 1);
+                };
+            });
+            navigator.mediaSession.setActionHandler("previoustrack", () => {
+                if (this.currentIndex > 0) {
+                    this.playSong(this.currentIndex - 1);
+                };
             });
         };
     };
