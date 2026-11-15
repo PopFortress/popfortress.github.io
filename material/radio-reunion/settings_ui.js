@@ -13,6 +13,12 @@ const settEles = {
     titleLyricsCheck: $('.sett__show_title_lyrics'),
     showPlayerFrameSwitch: $('.sett__switch_player_frame'),
     apiSourceSelect: $('.api_source_select'),
+    viewCookie: {
+        dlgOpenBtn: $('.sett_view_cookie'),
+        dlg: $('#menu-drawer__view_cookie'),
+        cookieFiled : $('.view_cookie_cookie_field'),
+        copyBtn: $('.view_cookie_copy_btn')
+    }
 };
 
 settEles.playerVolume.slider.onchange = () => {
@@ -88,3 +94,17 @@ settEles.apiSourceSelect.onchange = (e) => {
         e.target.value = 'one';
     }
 }
+
+settEles.viewCookie.dlgOpenBtn.onclick = () => {
+    menudrawer.open(settEles.viewCookie.dlg);
+    settEles.viewCookie.cookieFiled.value = authenticator.cookie;
+};
+
+settEles.viewCookie.copyBtn.onclick = () => {
+    navigator.clipboard.writeText(authenticator.cookie).then(() => {
+        mdui.snackbar({ message: '✅ 复制成功'});
+        menudrawer.close(settEles.viewCookie.dlg);
+    }).catch((err) => {
+        mdui.snackbar({ message: `❌ 复制失败 err:${err}`});
+    });
+};

@@ -56,6 +56,30 @@
         </fs-mdui-menu-drawer>
     </dialog>
     
+    <dialog class="fs-mdui-menu-drawer-dialog" id="menu-drawer__view_cookie">
+        <fs-mdui-menu-drawer data-title="查看网易云登录 Cookie" data-icon="cookie--outlined">
+            <mdui-card class="fs-mdui-menu-drawer-container">
+                <fs-mdui-menu-drawer-header></fs-mdui-menu-drawer-header>
+                <fs-mdui-menu-drawer-body style="padding: 1em;">
+                    <mdui-text-field variant="outlined" placeholder="Cookie …" readonly class="view_cookie_cookie_field" autosize max-rows="5"></mdui-text-field>
+                    <mdui-button full-width icon="content_copy" class="view_cookie_copy_btn" style="margin-top: 17px;">复制</mdui-button>
+                </fs-mdui-menu-drawer-body>
+            </mdui-card>
+        </fs-mdui-menu-drawer>
+    </dialog>
+
+    <dialog class="fs-mdui-menu-drawer-dialog" id="menu-drawer__cookie_login">
+        <fs-mdui-menu-drawer data-title="使用 Cookie 登录" data-icon="login">
+            <mdui-card class="fs-mdui-menu-drawer-container">
+                <fs-mdui-menu-drawer-header></fs-mdui-menu-drawer-header>
+                <fs-mdui-menu-drawer-body style="padding: 1em;">
+                    <mdui-text-field variant="outlined" placeholder="输入登录凭据（可登录后在主页更多-设置-查看并复制cookie中找到登录cookie）" class="login_cookie__cookie_input" autosize min-rows="3" max-rows="5"></mdui-text-field>
+                    <mdui-button full-width icon="done" class="login_cookie__done_btn" style="margin-top: 17px;">完成</mdui-button>
+                </fs-mdui-menu-drawer-body>
+            </mdui-card>
+        </fs-mdui-menu-drawer>
+    </dialog>
+
     <div class="app_page" id="app_page__main">
         <header>
             <div class="header__title home_page__title">Radio <span style="font-weight: 600;">Reunion</span></div>
@@ -356,6 +380,7 @@
                         <mdui-button-icon icon="qr_code_scanner" class="login__qr_method_btn"></mdui-button-icon>
                         <mdui-button-icon icon="person--outlined" class="login__account_method_btn"></mdui-button-icon>
                         <a href="javascript:;" class="login__captcha_method_btn">使用验证码</a>
+                        <a href="javascript:;" class="login__cookie_method_btn">用cookie登录</a>
                     </div>
                 </mdui-card>
             </div>
@@ -385,7 +410,7 @@
                 <div class="sett__app_frame">
                     <div>
                         <small style="display: block; margin-bottom: 10px;">API 源</small>
-                        <mdui-segmented-button-group full-width selects="single" class="api_source_select" value="one">
+                        <mdui-segmented-button-group full-width selects="single" class="api_source_select" value="nine">
                             <mdui-segmented-button value="one">#1
                                 <span slot="end-icon">版本 v4.40.0</span>
                             </mdui-segmented-button>
@@ -426,6 +451,9 @@
                     <div style="margin-top: 12px;" class="sett__switch_wrapper">
                         <div>允许显示播放器栏</div>
                         <mdui-switch class="sett__switch_player_frame"></mdui-switch>
+                    </div>
+                    <div>
+                        <mdui-button variant="tonal" icon="content_copy" class="sett_view_cookie">查看并复制 Cookie。</mdui-button>
                     </div>
                 </div>
             </div>

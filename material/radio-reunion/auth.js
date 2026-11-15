@@ -30,6 +30,30 @@ const headerVipBadge = $('.header__vip_badge');
 const loginBox = $('.header__account__login_wrapper');
 const accountBox = $('.header__account__user_wrapper');
 
+const cookieLoginEles = {
+    btn: $('.login__cookie_method_btn'),
+    dlg: $('#menu-drawer__cookie_login'),
+    cookieInput: $('.login_cookie__cookie_input'),
+    doneBtn: $('.login_cookie__done_btn'),
+};
+
+cookieLoginEles.btn.onclick = () => {
+    cookieLoginEles.cookieInput.value = '';
+    menudrawer.open(cookieLoginEles.dlg);
+};
+
+cookieLoginEles.doneBtn.onclick = () => {
+    const cookie = cookieLoginEles.cookieInput.value.trim();
+    if (cookie) {
+        authenticator.cookie = localStorage.rr_cookie = cookie;
+        menudrawer.close(cookieLoginEles.dlg);
+        mdui.snackbar({ message: '✅ Cookie 已设置。' });
+        authenticator.isLoggedIn = true;
+        authenticator.fetchUserInfo();
+        switchPage('main');
+    };
+};
+
 loginBtn.onclick = () => {
     switchPage('auth');
 };
