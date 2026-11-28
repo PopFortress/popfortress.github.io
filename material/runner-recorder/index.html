@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="mdui-theme-auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>跑步里程记录仪</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="/mdui/material-icons-outlined.css">
+    <link rel="stylesheet" href="/mdui/mdui.css">
+    <link rel="stylesheet" href="/mdui/material-icons.css">
+    <script src="/mdui/mdui.global.js"></script>
+</head>
+<body>
+    
+    <div class="app">
+        <div class="app-frame" id="home">
+            <div class="card-desc" style="margin-top: 1.7rem;">本周进度</div>
+            <mdui-card variant="filled" class="weekly_progress">
+                <div class="weekly_progress_frame">
+                    <div class="ring-progress">
+                        <svg class="ring-progress-track" viewBox="0 0 44 44">
+                            <circle cx="22" cy="22" r="18" fill="transparent" stroke-width="4"></circle>
+                        </svg>
+                        <mdui-circular-progress value="0" class="weekly_circular_progress"></mdui-circular-progress>
+                    </div>
+    
+                    <div class="percentage">0%</div>
+                </div>
+                <div class="stats">
+                    <div class="weekly_mileage">
+                        <div class="distance_traveled">0</div>
+                        <div class="goal">/ 0 km</div>
+                    </div>
+                </div>
+            </mdui-card>
+
+            <div class="card-desc">统计</div>
+            <mdui-card variant="filled" class="statistics-panel">
+                <div class="total-mileage">
+                    <span class="total-mileage-num">0</span>
+                    <span class="total-mileage-unit"> km</span>
+                </div>
+                <div class="total-mileage_desc">共计里程</div>
+                <div class="sports-field">
+                    <span class="text-before">相当于绕 400 米标准运动场跑了 </span>
+                    <span class="sports-field-laps-num">0</span>
+                    <span class="text-after"> 圈。</span>
+                </div>
+            </mdui-card>
+
+            <mdui-button icon="directions_run--outlined" full-width class="new_record_btn">新记录</mdui-button>
+
+
+            <mdui-fab icon="add" class="new_plan_btn" size="normal">新训练计划</mdui-fab>
+        </div>
+        <div class="app-frame" id="add_record"></div>
+        <div class="app-frame" id="new_plan"></div>
+    </div>
+
+    <script src="./script.js"></script>
+    
+</body>
+</html>
