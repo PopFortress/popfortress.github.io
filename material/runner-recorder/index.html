@@ -10,6 +10,18 @@
     <link rel="stylesheet" href="/mdui/mdui.css">
     <link rel="stylesheet" href="/mdui/material-icons.css">
     <script src="/mdui/mdui.global.js"></script>
+
+    <!-- Leaflet 核心 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- 定位插件 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol/dist/L.Control.Locate.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol/dist/L.Control.Locate.min.js"></script>
+
+    <!-- PolylineMeasure 测距插件 -->
+    <link rel="stylesheet" href="https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.css" />
+    <script src="https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.js"></script>
 </head>
 <body>
     
@@ -50,15 +62,34 @@
             </mdui-card>
 
             <mdui-button icon="directions_run--outlined" full-width class="new_record_btn">新记录</mdui-button>
+            <mdui-button icon="map" full-width variant="tonal" class="open_map_btn">打开地图</mdui-button>
 
 
             <mdui-fab icon="add" class="new_plan_btn" size="normal">新训练计划</mdui-fab>
         </div>
+
+        <div class="app-frame" id="map-measurement">
+            <div id="map" style="height: 500px; width: 100%; margin-top: 10px;"></div>
+            <div class="map_distance">总距离：0 km</div>
+            <div class="map_action_btns">
+                <mdui-button icon="done" class="confirm_measurement_btn">添加设定的距离</mdui-button>
+                <mdui-button icon="close" variant="text" class="close_map_btn">关闭</mdui-button>
+            </div>
+        </div>
+
         <div class="app-frame" id="add_record"></div>
         <div class="app-frame" id="new_plan"></div>
     </div>
 
+    <dialog class="loading-overlay">
+        <div class="overlay-content">
+            <mdui-circular-progress></mdui-circular-progress>
+            <div class="loading-text">加载地图中…</div>
+        </div>
+    </dialog>
+
     <script src="./script.js"></script>
+    <script src="./map.js"></script>
     
 </body>
 </html>

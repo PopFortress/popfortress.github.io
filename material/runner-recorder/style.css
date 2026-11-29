@@ -5,7 +5,7 @@
 }
 
 
-.app-frame:not(#home) {
+.app-frame:not(#map-measurement) {
     display: none;
 }
 
@@ -14,10 +14,20 @@ body {
     justify-content: center;
 }
 
+.app-frame#home {
+    max-width: 611px;
+    width: 100%;
+}
+
+.app-frame#map-measurement {
+    width: 100%;
+}
+
 .app{
     width: 100%;
-    max-width: 611px;
     padding:0 10px;
+    display: flex;
+    justify-content: center;
 }
 .card-desc {
     font-size: 15px;
@@ -141,4 +151,45 @@ mdui-card {
     position: fixed;
     bottom: 3.25em;
     right: 3.25em;
+}
+
+.open_map_btn {
+    margin: 1em 0;
+}
+
+.map_distance {
+    font-size: 1.2rem;
+    margin: 1em 0 0.6em 0;
+    text-align: center;
+}
+
+.map_action_btns {
+    margin-top: 1em;
+    display: flex;
+    justify-content: center;
+    gap : 10px;
+    flex-wrap: wrap;
+}
+
+.loading-overlay::backdrop {
+    backdrop-filter: blur(3px);
+}
+
+.loading-overlay {
+    background: transparent;
+    margin: auto;
+    outline: none;
+    border: none;
+}
+
+.overlay-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-text {
+    font-size: 14px;
 }

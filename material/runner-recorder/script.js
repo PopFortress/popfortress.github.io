@@ -1,6 +1,7 @@
 mdui.setColorScheme('#03A9F4');
 
 const $ = (query) => mdui.$(query)[0];
+let currentMeasurementDistance = 0; // 单位为千米
 
 const doms = {
     labels: {
@@ -10,15 +11,22 @@ const doms = {
         totalMileageNum: $('.total-mileage-num'),
         sportsFieldLapsNum: $('.sports-field-laps-num'),
         weeklyCircularProgress: $('.weekly_circular_progress'),
+
+        measurementDistance: $('.map_distance'),
     },
     actions: {
         newRecordBtn: $('.new_record_btn'),
         newPlanBtn : $('.new_plan_btn'),
+        openMapBtn: $('.open_map_btn'),
+        confirmMeasurementBtn: $('.confirm_measurement_btn'),
+        closeMapBtn : $('.close_map_btn'),
     },
+    overlay: $('.loading-overlay'),
 };
 let goal = localStorage.runrc_goal;
 let distanceTraveled = localStorage.runrc_distanceTraveled;
 let totalMileageNum = localStorage.runrc_totalMileageNum;
+doms.overlay.showModal();
 
 function updateLabels() {
     doms.labels.weeklyGoal.innerText = goal ? `/ ${goal} km` : '/ 0 km';
@@ -90,4 +98,33 @@ doms.actions.newRecordBtn.onclick = () => {
             };
         },
     });
+};
+
+doms.actions.openMapBtn.onclick = () => {
+    $('.app-frame#home').style.display = 'none';
+    $('.app-frame#map-measurement').style.display = 'block';
+}
+
+doms.actions.closeMapBtn.onclick = () => {
+    $('.app-frame#home').style.display = 'block';
+    $('.app-frame#map-measurement').style.display = 'none';
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    doms.overlay.close();
+    $('.app-frame#home').style.display = 'block';
+    $('.app-frame#map-measurement').style.display = 'none';
+});
+
+doms.actions.confirmMeasurementBtn.onclick = () => {
+    if (currentMeasurementDistance > 0) {
+        $('.app-frame#home').style.display = 'block';
+        $('.app-frame#map-measurement').style.display = 'none';
+        distanceTraveled = localStorage.runrc_distanceTraveled = ((+distanceTraveled || 0) + (+currentMeasurementDistance)).toFixed(1);
+        totalMileageNum = localStorage.runrc_totalMileageNum = ((+totalMileageNum || 0) + (+currentMeasurementDistance)).toFixed(1);
+        setTimeout(() => {
+            updateLabels();
+        }, 300);
+        measureControl._clearMeasureControl.click();
+    };
 };
