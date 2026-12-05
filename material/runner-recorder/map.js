@@ -39,3 +39,15 @@ map.on("polylinemeasure:clear", function () {
     currentMeasurementDistance = 0;
     doms.labels.measurementDistance.innerText = `总距离：0 km`;
 });
+
+map.on('locationfound', function (e) {
+  // 核心：将 WGS84 坐标转换为 GCJ-02
+  const gcjCoord = gcoord.transform([e.latlng.lng, e.latlng.lat], gcoord.WGS84, gcoord.GCJ02);
+  
+  // 用转换后的坐标创建 Leaflet 的 LatLng 对象
+  const correctLatLng = L.latLng(gcjCoord[1], gcjCoord[0]);
+
+  L.marker(correctLatLng).addTo(map)
+    .bindPopup(`你的实际位置，精度为：${e.accuracy} 米`).openPopup();
+  L.circle(correctLatLng, { radius: e.accuracy }).addTo(map);
+});

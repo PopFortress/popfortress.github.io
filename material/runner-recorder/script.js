@@ -23,9 +23,9 @@ const doms = {
     },
     overlay: $('.loading-overlay'),
 };
-let goal = localStorage.runrc_goal;
-let distanceTraveled = localStorage.runrc_distanceTraveled;
-let totalMileageNum = localStorage.runrc_totalMileageNum;
+let goal = +localStorage.runrc_goal;
+let distanceTraveled = +localStorage.runrc_distanceTraveled;
+let totalMileageNum = +localStorage.runrc_totalMileageNum;
 doms.overlay.showModal();
 
 function updateLabels() {
@@ -37,13 +37,13 @@ function updateLabels() {
 
     doms.labels.weeklyCircularProgress.value = goal && distanceTraveled ? distanceTraveled / goal : 0;
 
-    if (goal && distanceTraveled > 0) {
+    if (goal && +distanceTraveled > 0) {
         doms.labels.weeklyPercentage.style.color = 'rgb(var(--mdui-color-primary))';
     } else {
         doms.labels.weeklyPercentage.style.color = 'inherit';
     };
 
-    if (goal && distanceTraveled >= goal) {
+    if (goal && +distanceTraveled >= +goal) {
         doms.labels.weeklyPercentage.innerHTML = '<mdui-icon name="done"></mdui-icon>';
     };
 };
