@@ -1,10 +1,8 @@
 // 初始化地图，设置中心点和缩放级别
-var map = L.map('map').setView([51.505, -0.09], 13); // 示例坐标：伦敦
+var map = L.map('map').setView([39.905530, 116.391305], 17); // 示例坐标：北京天安门广场
 
 // 添加 OpenStreetMap 图层
-L.tileLayer('https://wprd04.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&x={x}&y={y}&z={z}', {
-    attribution: '© AutoNavi'
-}).addTo(map);
+L.tileLayer.chinaProvider('GaoDe.Normal.Map').addTo(map); // 使用高德地图瓦片
 
 // 在JavaScript中添加以下代码
 const measureControl = L.control.polylineMeasure({
@@ -27,6 +25,11 @@ L.control.locate({
     }
 }).addTo(map);
 
+L.control.scale({
+    metric: true,           // 显示公制 (m/km)
+    imperial: false,
+}).addTo(map); // 添加比例尺控件
+
 // 假设你的地图实例变量名是 map
 map.on("polylinemeasure:change", function (currentLine) {
     // currentLine 对象包含了当前测距线的所有信息
@@ -40,14 +43,21 @@ map.on("polylinemeasure:clear", function () {
     doms.labels.measurementDistance.innerText = `总距离：0 km`;
 });
 
-map.on('locationfound', function (e) {
-  // 核心：将 WGS84 坐标转换为 GCJ-02
-  const gcjCoord = gcoord.transform([e.latlng.lng, e.latlng.lat], gcoord.WGS84, gcoord.GCJ02);
+// map.on('locationfound', function (e) {
+//   // 核心：将 WGS84 坐标转换为 GCJ-02
+//   const gcjCoord = gcoord.transform([e.latlng.lng, e.latlng.lat], gcoord.WGS84, gcoord.GCJ02);
   
-  // 用转换后的坐标创建 Leaflet 的 LatLng 对象
-  const correctLatLng = L.latLng(gcjCoord[1], gcjCoord[0]);
+//   // 用转换后的坐标创建 Leaflet 的 LatLng 对象
+//   const correctLatLng = L.latLng(gcjCoord[1], gcjCoord[0]);
 
-  L.marker(correctLatLng).addTo(map)
-    .bindPopup(`你的实际位置，精度为：${e.accuracy} 米`).openPopup();
-  L.circle(correctLatLng, { radius: e.accuracy }).addTo(map);
-});
+//   L.marker(correctLatLng).addTo(map)
+//     .bindPopup(`你的实际位置，精度为：${e.accuracy} 米`).openPopup();
+//   L.circle(correctLatLng, { radius: e.accuracy }).addTo(map);
+// });
+
+// 调用纠偏插件，让高德瓦片自动“对齐”到 WGS84 坐标
+// L.mapCorrection.enable(map, {
+//   // 这里可以根据需要调整纠偏设置，通常留空即可自动处理
+// });
+
+// L.marker([39.905530,116.391305]).addTo(map).bindPopup('<p>我是WGS84坐标下，天安门广场国旗所在位置</p>').openPopup();
