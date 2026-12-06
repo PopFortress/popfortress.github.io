@@ -70,6 +70,46 @@
             <mdui-button icon="directions_run--outlined" full-width class="new_record_btn">新记录</mdui-button>
             <mdui-button icon="map" full-width variant="tonal" class="open_map_btn">打开地图</mdui-button>
 
+            <div class="card-desc">训练热力图</div>
+            <mdui-card variant="filled" class="heatmap_card">
+                <div class="heatmap_summary">
+                    <span id="heatmap-range">近 26 周</span>
+                    <span>训练 <b id="heatmap-days">0</b> 天</span>
+                    <span>累计 <b id="heatmap-distance">0</b> km</span>
+                </div>
+
+                <div class="heatmap_row">
+                    <div class="heatmap-weekdays" aria-hidden="true">
+                        <span>一</span>
+                        <span></span>
+                        <span>三</span>
+                        <span></span>
+                        <span>五</span>
+                        <span></span>
+                        <span>日</span>
+                    </div>
+                    <div class="heatmap-scroll" id="heatmap-scroll">
+                        <div class="heatmap-canvas">
+                            <div class="heatmap-months" id="heatmap-months"></div>
+                            <div class="heatmap-grid" id="heatmap-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heatmap_empty" id="heatmap-empty" hidden>暂无训练记录，新记录会按日期显示在这里。</div>
+
+                <div class="heatmap_footer">
+                    <span>少</span>
+                    <div class="heatmap-legend">
+                        <i class="heatmap-cell"></i>
+                        <i class="heatmap-cell lv1"></i>
+                        <i class="heatmap-cell lv2"></i>
+                        <i class="heatmap-cell lv3"></i>
+                        <i class="heatmap-cell lv4"></i>
+                    </div>
+                    <span>多</span>
+                </div>
+            </mdui-card>
 
             <mdui-fab icon="add" class="new_plan_btn" size="normal">新训练计划</mdui-fab>
         </div>
@@ -96,6 +136,7 @@
 
     <script src="./script.js"></script>
     <script src="./map.js"></script>
+    <script src="./heatmap.js"></script>
     
 </body>
 </html>

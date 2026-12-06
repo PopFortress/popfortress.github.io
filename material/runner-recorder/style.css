@@ -153,8 +153,165 @@ mdui-card {
     right: 3.25em;
 }
 
+/* ===== 训练热力图 ===== */
+
+.app-frame#home {
+    padding-bottom: 4.5em;
+}
+
+.heatmap_card {
+    /* 与 heatmap.js 中的 CELL / GAP / LABEL_W 保持一致 */
+    --heat-cell: 12px;
+    --heat-gap: 3px;
+    --heat-label-w: 16px;
+    --heat-months-h: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.heatmap_summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+    font-size: 13px;
+    color: rgba(var(--mdui-color-on-surface), .55);
+}
+
+.heatmap_summary b {
+    font-size: 15px;
+    font-weight: 700;
+    color: rgb(var(--mdui-color-primary));
+    margin: 0 1px;
+}
+
+.heatmap_row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--heat-gap);
+}
+
+.heatmap-weekdays {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-rows: repeat(7, var(--heat-cell));
+    gap: var(--heat-gap);
+    width: var(--heat-label-w);
+    margin-top: calc(var(--heat-months-h) + var(--heat-gap));
+    font-size: 9px;
+    line-height: var(--heat-cell);
+    text-align: right;
+    color: rgba(var(--mdui-color-on-surface), .5);
+}
+
+.heatmap-scroll {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.heatmap-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--heat-gap);
+    width: max-content;
+}
+
+.heatmap-months {
+    display: flex;
+    gap: var(--heat-gap);
+    height: var(--heat-months-h);
+    margin-left: calc(var(--heat-label-w) + var(--heat-gap));
+    width: max-content;
+}
+
+.heatmap-months span {
+    flex: 0 0 var(--heat-cell);
+    width: var(--heat-cell);
+    font-size: 9px;
+    line-height: var(--heat-months-h);
+    white-space: nowrap;
+    overflow: visible;
+    color: rgba(var(--mdui-color-on-surface), .5);
+}
+
+.heatmap-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, var(--heat-cell));
+    grid-auto-columns: var(--heat-cell);
+    gap: var(--heat-gap);
+    width: max-content;
+}
+
+.heatmap-cell {
+    display: block;
+    width: var(--heat-cell);
+    height: var(--heat-cell);
+    border-radius: 2.5px;
+    /* 无记录的日期 */
+    background-color: rgba(var(--mdui-color-on-surface), .09);
+    transition: box-shadow .12s ease, background-color .12s ease;
+}
+
+.heatmap-cell.lv1 {
+    background-color: rgba(var(--mdui-color-primary), .28);
+}
+
+.heatmap-cell.lv2 {
+    background-color: rgba(var(--mdui-color-primary), .5);
+}
+
+.heatmap-cell.lv3 {
+    background-color: rgba(var(--mdui-color-primary), .72);
+}
+
+.heatmap-cell.lv4 {
+    background-color: rgb(var(--mdui-color-primary));
+}
+
+.heatmap-cell.is-future {
+    background-color: transparent;
+}
+
+.heatmap-grid mdui-tooltip:hover .heatmap-cell,
+.heatmap-grid mdui-tooltip:focus-within .heatmap-cell {
+    box-shadow: 0 0 0 1.5px rgba(var(--mdui-color-primary), .6);
+}
+
+.heatmap_empty {
+    font-size: 12px;
+    color: rgba(var(--mdui-color-on-surface), .5);
+}
+
+.heatmap_footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 11px;
+    color: rgba(var(--mdui-color-on-surface), .5);
+}
+
+.heatmap-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--heat-gap);
+}
+
+.heatmap-legend .heatmap-cell {
+    width: 10px;
+    height: 10px;
+}
+
 .open_map_btn {
-    margin: 1em 0;
+    margin: 1em 0 2em 0;
 }
 
 .map_distance {

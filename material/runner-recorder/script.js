@@ -50,6 +50,19 @@ function updateLabels() {
 
 updateLabels();
 
+/** 记入一次训练里程：更新本周、总计，并写入每日热力图数据 */
+function addDistance(km) {
+    const value = Number(km);
+    if (!(value > 0)) return false;
+
+    distanceTraveled = localStorage.runrc_distanceTraveled = ((+distanceTraveled || 0) + value).toFixed(1);
+    totalMileageNum = localStorage.runrc_totalMileageNum = ((+totalMileageNum || 0) + value).toFixed(1);
+    updateLabels();
+
+    window.RunningHeatmap?.record(value);
+    return true;
+}
+
 
 mdui.loadLocale((locale) => import(`https://unpkg.com/mdui@2/locales/${locale}.js`));
 mdui.setLocale('zh-cn');
@@ -90,9 +103,7 @@ doms.actions.newRecordBtn.onclick = () => {
         },
         onConfirm: (value) => {
             if (+value) {
-                distanceTraveled = localStorage.runrc_distanceTraveled = ((+distanceTraveled || 0) + (+value)).toFixed(1);
-                totalMileageNum = localStorage.runrc_totalMileageNum = ((+totalMileageNum || 0) + (+value)).toFixed(1);
-                updateLabels();
+                addDistance(value);
             } else {
                 return false;
             };
@@ -120,10 +131,8 @@ doms.actions.confirmMeasurementBtn.onclick = () => {
     if (currentMeasurementDistance > 0) {
         $('.app-frame#home').style.display = 'block';
         $('.app-frame#map-measurement').style.display = 'none';
-        distanceTraveled = localStorage.runrc_distanceTraveled = ((+distanceTraveled || 0) + (+currentMeasurementDistance)).toFixed(1);
-        totalMileageNum = localStorage.runrc_totalMileageNum = ((+totalMileageNum || 0) + (+currentMeasurementDistance)).toFixed(1);
         setTimeout(() => {
-            updateLabels();
+            addDistance(+currentMeasurementDistance);
         }, 300);
         measureControl._clearMeasureControl.click();
     };
