@@ -133,7 +133,7 @@ doms.actions.confirmMeasurementBtn.onclick = () => {
         $('.app-frame#map-measurement').style.display = 'none';
         setTimeout(() => {
             addDistance(+currentMeasurementDistance);
+            measureControl._clearMeasureControl.click();
         }, 300);
-        measureControl._clearMeasureControl.click();
     };
 };
